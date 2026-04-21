@@ -1,0 +1,258 @@
+/**
+ * Home Page Styles
+ * 
+ * Design: Neo-Retro Maximalism
+ * Color scheme: Deep Red (#8B1538), Deep Blue (#003D7A), Cream White (#F5F1E8), Gold (#D4AF37)
+ */
+
+/* Photo Booth Exterior Styles */
+.photo-booth-exterior {
+  background-attachment: fixed;
+  background-position: center;
+}
+
+/* Smooth transitions */
+.transition-all {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Retro button styles */
+.retro-button {
+  position: relative;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.retro-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.retro-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1), inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Primary button (Deep Red) */
+.retro-button-primary {
+  background: linear-gradient(135deg, #8B1538 0%, #A01D47 100%);
+  color: #F5F1E8;
+}
+
+.retro-button-primary:hover {
+  background: linear-gradient(135deg, #9B2548 0%, #B02D57 100%);
+}
+
+/* Secondary button (Deep Blue) */
+.retro-button-secondary {
+  background: linear-gradient(135deg, #003D7A 0%, #0052A3 100%);
+  color: #F5F1E8;
+}
+
+.retro-button-secondary:hover {
+  background: linear-gradient(135deg, #004D8A 0%, #0062B3 100%);
+}
+
+/* Accent button (Gold) */
+.retro-button-accent {
+  background: linear-gradient(135deg, #D4AF37 0%, #E5C158 100%);
+  color: #003D7A;
+  font-weight: 700;
+}
+
+.retro-button-accent:hover {
+  background: linear-gradient(135deg, #E5C158 0%, #F5D168 100%);
+}
+
+/* Film strip effect */
+.film-strip {
+  position: relative;
+  background: linear-gradient(90deg, #1A1A1A 0%, #2A2A2A 50%, #1A1A1A 100%);
+  padding: 1rem;
+  border-radius: 0.5rem;
+}
+
+.film-strip::before,
+.film-strip::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 0.5rem;
+  background: repeating-linear-gradient(
+    90deg,
+    #1A1A1A 0px,
+    #1A1A1A 20px,
+    #3A3A3A 20px,
+    #3A3A3A 24px
+  );
+}
+
+.film-strip::before {
+  top: -0.5rem;
+}
+
+.film-strip::after {
+  bottom: -0.5rem;
+}
+
+/* Polaroid-style photo frame */
+.polaroid-frame {
+  background: #F5F1E8;
+  padding: 1rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  transform: perspective(1000px) rotateX(5deg) rotateZ(-2deg);
+  transition: transform 0.3s ease;
+}
+
+.polaroid-frame:hover {
+  transform: perspective(1000px) rotateX(0deg) rotateZ(0deg);
+}
+
+.polaroid-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.25rem;
+}
+
+/* Retro grid background */
+.retro-grid {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 19px,
+      rgba(139, 21, 56, 0.03) 19px,
+      rgba(139, 21, 56, 0.03) 20px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 19px,
+      rgba(139, 21, 56, 0.03) 19px,
+      rgba(139, 21, 56, 0.03) 20px
+    );
+}
+
+/* Glow effect for interactive elements */
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(212, 175, 55, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.8);
+  }
+}
+
+.glow-effect {
+  animation: glow 2s ease-in-out infinite;
+}
+
+/* Retro text shadow */
+.retro-text-shadow {
+  text-shadow:
+    2px 2px 0px rgba(0, 0, 0, 0.1),
+    4px 4px 0px rgba(0, 0, 0, 0.05);
+}
+
+/* Striped divider (London Underground style) */
+.striped-divider {
+  height: 0.5rem;
+  background: repeating-linear-gradient(
+    90deg,
+    #003D7A 0px,
+    #003D7A 20px,
+    #F5F1E8 20px,
+    #F5F1E8 40px
+  );
+  margin: 2rem 0;
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* Pulse animation for countdown */
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+.pulse {
+  animation: pulse 0.6s ease-in-out;
+}
+
+/* Shutter effect */
+@keyframes shutterClose {
+  0% {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+  100% {
+    clip-path: polygon(50% 0, 50% 0, 50% 100%, 50% 100%);
+  }
+}
+
+.shutter-close {
+  animation: shutterClose 0.3s ease-in forwards;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .retro-button {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+  }
+
+  .polaroid-frame {
+    padding: 0.75rem;
+  }
+
+  h1 {
+    font-size: 2.25rem;
+  }
+
+  h2 {
+    font-size: 1.875rem;
+  }
+}
+
+/* Print styles for photo download */
+@media print {
+  body {
+    background: white;
+  }
+
+  .no-print {
+    display: none;
+  }
+
+  .polaroid-frame {
+    page-break-inside: avoid;
+    box-shadow: none;
+  }
+}
